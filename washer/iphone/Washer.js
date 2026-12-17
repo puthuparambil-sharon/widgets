@@ -117,14 +117,12 @@ function build(s) {
   const big = lock ? Font.semiboldSystemFont(18) : Font.semiboldSystemFont(20);
   const small = Font.systemFont(12);
   if (s.running && s.end && s.end > Date.now()) {
+    // A finish time, not a live countdown: iOS runs a countdown on past zero, as a
+    // stopwatch, until the widget next updates, which can be long after the wash.
     add(s.program, Font.semiboldSystemFont(14));
-    const t = w.addDate(new Date(s.end)); // iOS keeps this counting down by itself
-    t.applyTimerStyle();
-    t.font = lock ? big : Font.semiboldRoundedSystemFont(30);
-    t.lineLimit = 1;
-    t.minimumScaleFactor = 0.6;
+    add("Ready at", small, gray);
     const at = new Date(s.end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    add(`Done around ${at}`, small, gray);
+    add(at, lock ? big : Font.semiboldRoundedSystemFont(30));
   } else if (s.running && s.end) {
     add("Should be done", big);
     add(s.program, small, gray);

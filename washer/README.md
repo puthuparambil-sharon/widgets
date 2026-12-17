@@ -48,11 +48,11 @@ Runs in the free [Scriptable](https://scriptable.app) app.
    Lock Screen, and set its script to **Washer**.
 
 - iOS decides when widgets refresh, so a new wash can take a while to appear.
-  The countdown then runs by itself.
+  It shows the time the wash will be ready.
 - A notification is scheduled for the predicted finish time, but only if the
   widget updates at least once during the wash. Running the script after you
   start a wash makes sure of it.
-- Away from home it keeps counting down to the last finish time it saw.
+- Away from home it keeps showing the last finish time it saw.
 
 ## Limits
 
