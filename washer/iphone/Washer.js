@@ -22,7 +22,7 @@ async function readWasher() {
       r.timeoutInterval = 4;
       const s = await r.loadJSON();
       if (!s || typeof s.Inactive !== "string") continue;
-      if (s.Inactive.toLowerCase() === "true") return { running: false };
+      if (s.Inactive.toLowerCase() === "true" || !s.Program) return { running: false }; // it wakes briefly with no program
       const min = minutesLeft(s.ProgramEnd?.End ?? "");
       return {
         running: true,
@@ -97,6 +97,11 @@ function addHeader(w, s, gray) {
 function build(s) {
   const lock = (config.widgetFamily || "").startsWith("accessory");
   const w = new ListWidget();
+  // On the Lock Screen, show nothing unless a wash is on.
+  if (lock && !s.running) {
+    w.refreshAfterDate = new Date(Date.now() + 5 * 60000);
+    return w;
+  }
   const gray = Color.dynamic(new Color("#6b6b70"), new Color("#a1a1a6"));
   if (!lock) {
     w.backgroundColor = Color.dynamic(Color.white(), new Color("#1c1c1e"));

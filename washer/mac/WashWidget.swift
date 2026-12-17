@@ -33,7 +33,8 @@ func minutesLeft(_ text: String, now: Date = Date()) -> Int? {
 }
 
 func state(from s: DeviceStatus) -> WashState {
-    if s.Inactive.lowercased() == "true" { return .idle }
+    // It wakes up briefly as "active" with no program.
+    if s.Inactive.lowercased() == "true" || s.Program.isEmpty { return .idle }
     let detail = s.Status.replacingOccurrences(of: "\n", with: " · ")
     return .running(program: s.Program.isEmpty ? "Washing" : s.Program,
                     minutes: minutesLeft(s.ProgramEnd.End), detail: detail)
