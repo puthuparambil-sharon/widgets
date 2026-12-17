@@ -11,8 +11,8 @@ This is an unofficial project, not affiliated with V-ZUG.
 
 Find your washer's IP address (your router's device list shows it), then set it in:
 
-- Mac: `hosts` at the top of `mac/WashWidget.swift`
-- iPhone: `HOST` at the top of `iphone/Washer.js`
+- Mac: `hosts` at the top of `washer/mac/WashWidget.swift`
+- iPhone: `HOST` at the top of `washer/iphone/Washer.js`
 
 To check the address, open `http://<address>/ai?command=getDeviceStatus` in a
 browser. You should see a short block of JSON. Reserve the address in your router
@@ -26,8 +26,8 @@ Needs macOS 14 or later, an Apple silicon Mac, and Apple's Command Line Tools
 (`xcode-select --install`). Xcode is not needed.
 
 ```bash
-./mac/build.sh
-open "mac/Wash Widget.app"
+./washer/mac/build.sh
+open "washer/mac/Wash Widget.app"
 ```
 
 Allow local network access if macOS asks. Drag the widget to move it; right-click
@@ -42,7 +42,7 @@ It is a desktop app that looks like a widget, so it isn't in the widget gallery.
 
 Runs in the free [Scriptable](https://scriptable.app) app.
 
-1. In Scriptable, tap **+**, paste in `iphone/Washer.js` and name it **Washer**.
+1. In Scriptable, tap **+**, paste in `washer/iphone/Washer.js` and name it **Washer**.
 2. Run it once on your home Wi-Fi. Allow local network access and notifications.
 3. Add a small Scriptable widget to the Home Screen, or a rectangular one to the
    Lock Screen, and set its script to **Washer**.
@@ -61,4 +61,4 @@ tell whether the laundry has been taken out.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../LICENSE).

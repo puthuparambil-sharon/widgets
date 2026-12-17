@@ -34,4 +34,4 @@ Unofficial; not affiliated with SBB or VBZ.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](../LICENSE).
